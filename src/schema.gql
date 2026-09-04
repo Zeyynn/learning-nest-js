@@ -1,0 +1,33 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Cat {
+  id: ID!
+  name: String!
+  age: Int!
+  breed: String!
+}
+
+type Query {
+  cats: [Cat!]!
+  cat(id: ID!): Cat
+}
+
+type Mutation {
+  createCat(input: CreateCatInput!): Cat!
+  updateCat(id: ID!, input: UpdateCatInput!): Cat!
+  removeCat(id: ID!): Boolean!
+}
+
+input CreateCatInput {
+  name: String!
+  age: Int!
+  breed: String
+}
+
+input UpdateCatInput {
+  name: String
+  age: Int
+  breed: String
+}

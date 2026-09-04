@@ -23,7 +23,7 @@ type Mutation {
 input CreateCatInput {
   name: String!
   age: Int!
-  breed: String
+  breed: String!
 }
 
 input UpdateCatInput {

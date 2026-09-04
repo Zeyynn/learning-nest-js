@@ -1,19 +1,18 @@
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { CatsController } from './cats/cats.controller';
-import { CatsResolver } from './cats/cats.resolver';
+import { CatsModule } from './cats/cats.module';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
-import { CatsService } from './cats/cats.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Cat } from './cats/cat.model';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
     // Distributed tracing, auto-correlated logs, request/job metrics, error
     // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com
     ObserveModule.forRoot({
@@ -26,19 +25,22 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       autoSchemaFile: 'src/schema.gql',
       graphiql: true,
     }),
-    TypeOrmModule.forRoot({
-      type: 'mysql',
-      host: 'localhost',
-      port: 3306,
-      username: 'root',
-      password: '',
-      database: 'learning_nest',
-      entities: [Cat],
-      synchronize: true,
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        type: 'mysql',
+        host: config.get('DB_HOST'),
+        port: config.get('DB_PORT'),
+        username: config.get('DB_USERNAME'),
+        password: config.get('DB_PASSWORD'),
+        database: config.get('DB_DATABASE'),
+        autoLoadEntities: true,
+        synchronize: true,
+      }),
     }),
-    TypeOrmModule.forFeature([Cat]),
+    CatsModule,
   ],
-  controllers: [AppController, CatsController],
-  providers: [AppService, CatsResolver, CatsService],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Cat } from './cat.model';
@@ -16,12 +16,13 @@ export class CatsService {
     }
     async update(id: number, input: Partial<UpdateCatInput>) {
         const cat = await this.findOne(id);
-        if (!cat) return undefined;
+        if (!cat) throw new NotFoundException(`Cat ${id} not found`);
         Object.assign(cat, input);
         return this.catsRepo.save(cat);
     }
     async remove(id: number) {
-        await this.catsRepo.delete(Number(id));
+        const result = await this.catsRepo.delete(Number(id));
+        if (!result.affected) throw new NotFoundException(`Cat ${id} not found`);
         return true;
     }
 }

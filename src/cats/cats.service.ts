@@ -7,22 +7,26 @@ import { UpdateCatInput } from './dto/update-cat.input';
 
 @Injectable()
 export class CatsService {
-    constructor(@InjectRepository(Cat) private catsRepo: Repository<Cat>) {}
+  constructor(@InjectRepository(Cat) private catsRepo: Repository<Cat>) {}
 
-    findAll() { return this.catsRepo.find(); }
-    findOne(id: number) { return this.catsRepo.findOneBy({ id: Number(id) }); }
-    create(input: CreateCatInput) {
-        return this.catsRepo.save(this.catsRepo.create(input));
-    }
-    async update(id: number, input: Partial<UpdateCatInput>) {
-        const cat = await this.findOne(id);
-        if (!cat) throw new NotFoundException(`Cat ${id} not found`);
-        Object.assign(cat, input);
-        return this.catsRepo.save(cat);
-    }
-    async remove(id: number) {
-        const result = await this.catsRepo.delete(Number(id));
-        if (!result.affected) throw new NotFoundException(`Cat ${id} not found`);
-        return true;
-    }
+  findAll() {
+    return this.catsRepo.find();
+  }
+  findOne(id: number) {
+    return this.catsRepo.findOneBy({ id: Number(id) });
+  }
+  create(input: CreateCatInput) {
+    return this.catsRepo.save(this.catsRepo.create(input));
+  }
+  async update(id: number, input: Partial<UpdateCatInput>) {
+    const cat = await this.findOne(id);
+    if (!cat) throw new NotFoundException(`Cat ${id} not found`);
+    Object.assign(cat, input);
+    return this.catsRepo.save(cat);
+  }
+  async remove(id: number) {
+    const result = await this.catsRepo.delete(Number(id));
+    if (!result.affected) throw new NotFoundException(`Cat ${id} not found`);
+    return true;
+  }
 }

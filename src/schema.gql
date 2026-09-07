@@ -2,22 +2,35 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type Owner {
+  id: ID!
+  name: String!
+  cats: [Cat!]
+}
+
 type Cat {
   id: ID!
   name: String!
   age: Int!
   breed: String!
+  ownerId: Int
+  owner: Owner
 }
 
 type Query {
   cats: [Cat!]!
   cat(id: ID!): Cat
+  owners: [Owner!]!
+  owner(id: ID!): Owner
 }
 
 type Mutation {
   createCat(input: CreateCatInput!): Cat!
   updateCat(id: ID!, input: UpdateCatInput!): Cat!
   removeCat(id: ID!): Boolean!
+  createOwner(input: CreateOwnerInput!): Owner!
+  updateOwner(id: ID!, input: UpdateOwnerInput!): Owner!
+  removeOwner(id: ID!): Boolean!
 }
 
 input CreateCatInput {
@@ -30,4 +43,12 @@ input UpdateCatInput {
   name: String
   age: Int
   breed: String
+}
+
+input CreateOwnerInput {
+  name: String!
+}
+
+input UpdateOwnerInput {
+  name: String
 }

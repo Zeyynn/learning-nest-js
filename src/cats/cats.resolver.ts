@@ -24,7 +24,10 @@ export class CatsResolver {
   }
 
   @Mutation(() => Cat)
-  updateCat(@Args('id', { type: () => ID }) id: number, @Args('input') input: UpdateCatInput) {
+  updateCat(
+    @Args('id', { type: () => ID }) id: number,
+    @Args('input') input: UpdateCatInput,
+  ) {
     return this.catsService.update(id, input);
   }
 

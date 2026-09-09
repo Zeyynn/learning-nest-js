@@ -9,9 +9,14 @@ import { UpdateCatInput } from './dto/update-cat.input';
 export class CatsService {
   constructor(@InjectRepository(Cat) private catsRepo: Repository<Cat>) {}
 
-  findAll() {
-    return this.catsRepo.find();
+  async findAll(options?: { skip?: number; take?: number }) {
+    const [items, total] = await this.catsRepo.findAndCount({
+      skip: options?.skip,
+      take: options?.take,
+    });
+    return { items, total };
   }
+
   findOne(id: number) {
     return this.catsRepo.findOneBy({ id: Number(id) });
   }

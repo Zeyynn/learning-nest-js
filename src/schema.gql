@@ -17,8 +17,13 @@ type Cat {
   owner: Owner
 }
 
+type CatsPage {
+  items: [Cat!]!
+  total: Int!
+}
+
 type Query {
-  cats: [Cat!]!
+  cats(skip: Int, take: Int): CatsPage!
   cat(id: ID!): Cat
   owners: [Owner!]!
   owner(id: ID!): Owner

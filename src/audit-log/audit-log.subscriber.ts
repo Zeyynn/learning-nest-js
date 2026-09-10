@@ -12,7 +12,7 @@ import { AuditLog } from './audit-log.model';
 @Injectable()
 @EventSubscriber()
 export class AuditLogSubscriber implements EntitySubscriberInterface {
-  constructor(dataSource: DataSource) {
+  constructor(private dataSource: DataSource) {
     dataSource.subscribers.push(this);
   }
 
@@ -38,11 +38,18 @@ export class AuditLogSubscriber implements EntitySubscriberInterface {
     const entity = (event as any).entity ?? (event as any).databaseEntity;
     const entityId = entity?.id;
 
-    event.manager.getRepository(AuditLog).save({
-      action,
-      entityName,
-      entityId: String(entityId ?? ''),
-      payload: JSON.stringify(entity ?? {}),
-    });
+    // Use our own connection, not event.manager — the original transaction's
+    // queryRunner may already be released by the time this actually runs.
+    this.dataSource
+      .getRepository(AuditLog)
+      .save({
+        action,
+        entityName,
+        entityId: String(entityId ?? ''),
+        payload: JSON.stringify(entity ?? {}),
+      })
+      .catch((err) => {
+        console.error('AuditLogSubscriber failed to write log:', err);
+      });
   }
 }

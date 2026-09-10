@@ -21,7 +21,7 @@ export class AuditLog {
     entityId: string;
 
     @Field()
-    @Column('json')
+    @Column('text')
     payload: string;
 
     @Field()

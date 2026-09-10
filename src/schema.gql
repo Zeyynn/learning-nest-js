@@ -23,7 +23,7 @@ type CatsPage {
 }
 
 type Query {
-  cats(skip: Int, take: Int): CatsPage!
+  cats(skip: Int, take: Int, search: String): CatsPage!
   cat(id: ID!): Cat
   owners: [Owner!]!
   owner(id: ID!): Owner

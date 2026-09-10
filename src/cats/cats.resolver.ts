@@ -13,8 +13,9 @@ export class CatsResolver {
   cats(
     @Args('skip', { type: () => Int, nullable: true }) skip?: number,
     @Args('take', { type: () => Int, nullable: true }) take?: number,
+    @Args('search', { type: () => String, nullable: true }) search?: string,
   ) {
-    return this.catsService.findAll({ skip, take });
+    return this.catsService.findAll({ skip, take, search });
   }
 
   @Query(() => Cat, { nullable: true })

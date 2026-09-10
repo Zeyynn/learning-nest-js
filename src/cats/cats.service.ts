@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Like, Repository } from 'typeorm';
 import { Cat } from './cat.model';
 import { CreateCatInput } from './dto/create-cat.input';
 import { UpdateCatInput } from './dto/update-cat.input';
@@ -9,8 +9,9 @@ import { UpdateCatInput } from './dto/update-cat.input';
 export class CatsService {
   constructor(@InjectRepository(Cat) private catsRepo: Repository<Cat>) {}
 
-  async findAll(options?: { skip?: number; take?: number }) {
+  async findAll(options?: { skip?: number; take?: number; search?: string }) {
     const [items, total] = await this.catsRepo.findAndCount({
+      where: options?.search ? { name: Like(`%${options.search}%`) } : {},
       skip: options?.skip,
       take: options?.take,
     });

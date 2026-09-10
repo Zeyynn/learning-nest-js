@@ -22,11 +22,21 @@ type CatsPage {
   total: Int!
 }
 
+type Review {
+  id: ID!
+  rating: Int!
+  comment: String
+  catId: Int!
+  cat: Cat
+}
+
 type Query {
   cats(skip: Int, take: Int, search: String): CatsPage!
   cat(id: ID!): Cat
   owners: [Owner!]!
   owner(id: ID!): Owner
+  reviews: [Review!]!
+  reviewsByCat(catId: ID!): [Review!]!
 }
 
 type Mutation {
@@ -36,6 +46,8 @@ type Mutation {
   createOwner(input: CreateOwnerInput!): Owner!
   updateOwner(id: ID!, input: UpdateOwnerInput!): Owner!
   removeOwner(id: ID!): Boolean!
+  createReview(input: CreateReviewInput!): Review!
+  removeReview(id: ID!): Boolean!
 }
 
 input CreateCatInput {
@@ -56,4 +68,10 @@ input CreateOwnerInput {
 
 input UpdateOwnerInput {
   name: String
+}
+
+input CreateReviewInput {
+  rating: Int!
+  comment: String
+  catId: Int!
 }

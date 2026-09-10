@@ -2,6 +2,7 @@ import { DataSource } from 'typeorm';
 import { config } from 'dotenv';
 import { Cat } from './cats/cat.model';
 import { Owner } from './owners/owner.model';
+import { Review } from './reviews/review.model';
 
 config();
 
@@ -12,7 +13,7 @@ export const AppDataSource = new DataSource({
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_DATABASE,
-  entities: [Cat, Owner],
+  entities: [Cat, Owner, Review],
   migrations: ['src/migrations/*.ts'],
   synchronize: false,
 });

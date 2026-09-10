@@ -30,6 +30,20 @@ type Review {
   cat: Cat
 }
 
+type AuditLog {
+  id: ID!
+  action: String!
+  entityName: String!
+  entityId: String!
+  payload: String!
+  createdAt: DateTime!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
 type Query {
   cats(skip: Int, take: Int, search: String): CatsPage!
   cat(id: ID!): Cat
@@ -37,6 +51,7 @@ type Query {
   owner(id: ID!): Owner
   reviews: [Review!]!
   reviewsByCat(catId: ID!): [Review!]!
+  auditLogs: [AuditLog!]!
 }
 
 type Mutation {
